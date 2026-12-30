@@ -1,42 +1,67 @@
 name: GB Admin Android Recovery Build
+
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'web/**'
+      - 'android/**'
+      - 'scripts/**'
+      - 'package.json'
+      - 'capacitor.config.json'
+      - '.github/workflows/build-android-recovery.yml'
+
 permissions:
   contents: read
+
 jobs:
   debug-apk:
+    # The GitHub staging repository is incomplete until the recovered web bundle
+    # is imported. Skip automatic pushes that do not contain the entry HTML.
+    if: hashFiles('web/index.html') != ''
     runs-on: ubuntu-latest
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
-      - name: Verify recovered web assets are present
-        run: |
-          test -f web/index.html || { echo "Recovered web assets are missing. Import the web/ directory from the supplied recovery archive first."; exit 1; }
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Set up JDK
+
+      - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
+
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
-      - name: Set up Gradle
+
+      - name: Install Android 36 platform and build tools
+        run: sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Set up Gradle 8.14.3
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.14.3'
+
       - name: Install Capacitor dependencies
         run: npm install --no-audit --no-fund
-      - name: Build recovered web frontend
+
+      - name: Build and verify recovered web frontend
         run: npm run build
+
       - name: Sync Capacitor Android project and plugins
         run: npx cap sync android
-      - name: Verify Android configuration
+
+      - name: Verify hardened Android configuration
         run: node scripts/verify-android.mjs
+
       - name: Build isolated recovery APK
         run: gradle -p android assembleDebug
+
       - name: Upload recovery APK
         uses: actions/upload-artifact@v4
         with:
