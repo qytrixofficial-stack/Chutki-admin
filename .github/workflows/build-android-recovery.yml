@@ -16,10 +16,28 @@ permissions:
   contents: read
 
 jobs:
+  check-assets:
+    runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.detect.outputs.ready }}
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Detect recovered frontend
+        id: detect
+        shell: bash
+        run: |
+          if [[ -s web/index.html ]]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+            echo "Recovered web frontend found."
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::web/index.html is not imported yet; Android build is skipped."
+          fi
+
   debug-apk:
-    # The GitHub staging repository is incomplete until the recovered web bundle
-    # is imported. Skip automatic pushes that do not contain the entry HTML.
-    if: hashFiles('web/index.html') != ''
+    needs: check-assets
+    if: needs.check-assets.outputs.ready == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout source
