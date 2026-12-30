@@ -31,3 +31,22 @@ The connected GitHub account can currently see `qytrixofficial-stack/Chutki-admi
 
 - The APK frontend references `https://chutki-api.nurhussainpramanik15.workers.dev`.
 - The connected Cloudflare account lists Worker `chutki-api`; it was inspected read-only. The source response exposed 16 modules. No Worker was modified or redeployed during this recovery.
+
+
+## Superseding recovery and backend update — 30 December 2026
+
+The earlier sections above record the state before the GitHub import and Cloudflare return-workflow deployment. Current status:
+
+- The recovered web frontend assets are now present in `qytrixofficial-stack/Chutki-admin` on `main`.
+- GitHub Actions run [52753515736](https://github.com/qytrixofficial-stack/Chutki-admin/actions/runs/52753515736) completed successfully and produced the isolated debug artifact `GB-Admin-1.1.290-recovery-debug`.
+- The artifact package is `com.gossaigaonbazar.admin.recovery`; it is not an update for the installed production package. The original release signing key remains unavailable.
+- Cloudflare Worker `chutki-api` was updated. Latest deployed Worker version: `483b44ef-5740-4b44-bd4c-f17b9b287f0e` (100% traffic), created 2026-12-30T15:23:16Z. Existing 16 Worker modules and DB/R2/secrets bindings were preserved.
+- Deployed Return Management routes now cover Admin case listing, branch settings/assignment, prepaid refund review, quarantine closure, Rider contact-attempt logging/customer-unavailable reporting, and Store return decision/receipt.
+- New D1 return tables were created without populating test cases. The latest read-only audit reported 0 return cases, 0 contact attempts, 0 stock credits and 0 leftover write guards; the pre-existing 109 orders, 209 products and 23 delivery-earning rows remained unchanged.
+- `PRAGMA foreign_key_check` returned no rows after the schema update.
+
+## Test boundary
+
+Worker route strings, deployed version metadata, bindings, and D1 schema/integrity were verified. Authenticated end-to-end API calls and a real Rider-to-Store-to-Admin return were not run. No production order, wallet or product stock was changed for testing.
+
+The Admin APK frontend already contains the Return Management screen and its Admin API calls. However, the connected Rider Management repository is not available, and the Store repository contains DEX recovery indexes rather than editable Kotlin source. The new Rider and Store API endpoints are deployed, but their currently installed APK screens have not yet been updated or runtime-tested against them.
