@@ -34,3 +34,24 @@ The following route strings were found in the production JavaScript bundle. This
 - `/api/admin/store-applications/review`
 - `/api/admin/stores/reset-password`
 - `/api/admin/test`
+
+
+## Return Management routes currently deployed — 30 December 2026
+
+The routes below have been confirmed in the currently deployed `chutki-api` Worker source. Route presence is not the same as a completed authenticated device-to-backend test.
+
+| Panel | Method | Route | Purpose |
+|---|---|---|---|
+| Admin | GET | `/api/admin/returns` | Return cases, eligible branches, counters and policy |
+| Admin | POST | `/api/admin/returns/branch-settings` | Enable/disable receiving branch |
+| Admin | POST | `/api/admin/returns/assign-branch` | Assign a refused return to an eligible nearby branch |
+| Admin | POST | `/api/admin/returns/review-refund` | Approve/reject prepaid wallet refund |
+| Admin | POST | `/api/admin/returns/close-quarantine` | Transfer sellable stock to original Store or write off |
+| Rider | POST | `/api/rider/returns/contact-attempt` | Record server-timestamped customer contact attempt |
+| Rider | POST | `/api/rider/returns/customer-unavailable` | Start return after required calls, wait and GPS checks |
+| Rider | GET | `/api/rider/returns` | View Rider's return cases |
+| Store | GET | `/api/store/returns` | View original/receiving Store return cases |
+| Store | POST | `/api/store/returns/decision` | Accept or refuse return as original Store |
+| Store | POST | `/api/store/returns/receive` | Record physical receipt and item inspection |
+
+The Rider and Store routes are backend APIs only at this stage. Their existing installed clients have not been rebuilt to call them.
