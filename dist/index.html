@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
+    <script>
+      // Apply the saved desktop viewport before Android WebView calculates layout.
+      (function () {
+        try {
+          if (window.localStorage.getItem('gb-admin-pc-mode') !== 'true') return;
+          var viewport = document.querySelector('meta[name="viewport"]');
+          if (!viewport) return;
+          var deviceWidth = Math.max(320, Number(window.screen && window.screen.width) || window.innerWidth);
+          var scale = Math.min(1, Math.max(0.2, deviceWidth / 1280));
+          viewport.setAttribute(
+            'content',
+            'width=1280, initial-scale=' + scale.toFixed(3) + ', minimum-scale=0.2, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover'
+          );
+          document.documentElement.classList.add('gb-pc-mode');
+        } catch (error) {
+          // The React toggle remains available if storage is unavailable.
+        }
+      })();
+    </script>
+    <title>Gossaigaon Bazar - Master Admin Command Center & CMS</title>
+    <meta name="description" content="Gossaigaon Bazar Master Admin Command Center, Real-Time Dispatch Radar, Product Approvals, Payouts & Customer App CMS." />
+    <meta property="og:title" content="Gossaigaon Bazar - Master Admin Command Center & CMS" />
+    <meta property="og:description" content="Gossaigaon Bazar Master Admin Command Center, Real-Time Dispatch Radar, Product Approvals, Payouts & Customer App CMS." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#f1f5f9" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="GB Admin" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="/assets/index-zn4YrPOh.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-FuvTAp4l.css">
+  <link rel="manifest" href="/manifest.webmanifest"></head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

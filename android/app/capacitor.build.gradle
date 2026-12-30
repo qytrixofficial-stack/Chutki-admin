@@ -1,0 +1,5 @@
+// Minimal generated-equivalent dependency file for Capacitor 8.
+// `npx cap sync android` refreshes this file from installed plugins.
+dependencies {
+    implementation project(':capacitor-local-notifications')
+}

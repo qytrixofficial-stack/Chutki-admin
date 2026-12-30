@@ -1,0 +1,17 @@
+{
+  "appId": "com.gossaigaonbazar.admin",
+  "appName": "GB Admin",
+  "webDir": "dist",
+  "android": {
+    "zoomEnabled": true
+  },
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_gb_admin",
+      "iconColor": "#16a34a"
+    }
+  }
+}
