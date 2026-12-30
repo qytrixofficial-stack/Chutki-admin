@@ -29,7 +29,7 @@ jobs:
         run: |
           if [[ -s web/index.html ]]; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
-            echo "Recovered web frontend found."
+            echo "Recovered web frontend found on the current main-branch commit; continuing with Android build."
           else
             echo "ready=false" >> "$GITHUB_OUTPUT"
             echo "::notice::web/index.html is not imported yet; Android build is skipped."
