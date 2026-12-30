@@ -54,8 +54,8 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Set up Android SDK (current setup action; no retired tools package)
+        uses: android-actions/setup-android@v4
 
       - name: Install Android 36 platform and build tools
         run: sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
