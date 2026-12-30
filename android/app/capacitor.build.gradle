@@ -1,0 +1,4 @@
+// Minimal generated-equivalent dependency file for Capacitor 8.
+dependencies {
+    implementation project(':capacitor-local-notifications')
+}

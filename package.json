@@ -1,0 +1,23 @@
+{
+  "name": "gb-admin-recovered",
+  "private": true,
+  "version": "1.1.290-recovery",
+  "type": "module",
+  "description": "GB Admin frontend recovered from APK v1.1.289 with reconstructed Capacitor Android shell.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.mjs && node scripts/verify.mjs",
+    "verify": "node scripts/verify.mjs",
+    "preview": "node scripts/serve.mjs",
+    "android:sync": "npx cap sync android",
+    "android:open": "npx cap open android",
+    "android:verify": "node scripts/verify-android.mjs",
+    "android:build": "npm run build && npx cap sync android && node scripts/verify-android.mjs && gradle -p android assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.7.2",
+    "@capacitor/core": "8.7.2",
+    "@capacitor/local-notifications": "8.3.2"
+  },
+  "devDependencies": { "@capacitor/cli": "8.7.2" }
+}

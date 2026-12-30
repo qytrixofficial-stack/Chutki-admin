@@ -1,0 +1,46 @@
+name: GB Admin Android Recovery Build
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  debug-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Verify recovered web assets are present
+        run: |
+          test -f web/index.html || { echo "Recovered web assets are missing. Import the web/ directory from the supplied recovery archive first."; exit 1; }
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+      - name: Install Capacitor dependencies
+        run: npm install --no-audit --no-fund
+      - name: Build recovered web frontend
+        run: npm run build
+      - name: Sync Capacitor Android project and plugins
+        run: npx cap sync android
+      - name: Verify Android configuration
+        run: node scripts/verify-android.mjs
+      - name: Build isolated recovery APK
+        run: gradle -p android assembleDebug
+      - name: Upload recovery APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: GB-Admin-1.1.290-recovery-debug
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
