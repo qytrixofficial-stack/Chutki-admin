@@ -15,9 +15,9 @@ This is a recovered frontend and reconstructed Capacitor Android shell based on 
 
 The original React/Vite source files, original Android Java/Kotlin project, original Gradle wrapper, and original private signing keystore were not present in the APK. The main JavaScript bundle is compiled/minified; it is not the original editable component source. This project is therefore an editable build shell around the recovered web distribution, not a byte-for-byte restoration of the lost original repository.
 
-No Android APK was compiled in the current runtime because Android SDK and Gradle are not installed and npm dependency installation timed out. See `docs/FINAL_VERIFICATION_2026-12-30.md`.
+The local runtime lacked Android SDK/Gradle, but GitHub Actions subsequently built the isolated recovery debug APK successfully. See `docs/FINAL_VERIFICATION_2026-12-30.md` for the current build, signing and backend status.
 
-The canonical Master Admin GitHub repository is currently inaccessible through the connected account. Do not push into the empty `qytrixofficial-stack/Chutki-admin` repository or another app repository as a workaround. See `GITHUB_RECOVERY_STATUS.md`.
+`qytrixofficial-stack/Chutki-admin` is the active GB Admin recovery/build workspace used for this APK recovery. It contains the extracted compiled frontend and reconstructed Android wrapper; it is not a restoration of the lost original React/Kotlin source repository.
 
 ## Build on a configured runner
 
@@ -30,3 +30,8 @@ gradle -p android assembleDebug
 ```
 
 The workflow `.github/workflows/build-android-recovery.yml` automates the isolated debug build on GitHub Actions.
+
+
+## Backend integration status
+
+The deployed `chutki-api` Worker now contains the D1-backed Admin Return Management routes and supporting Rider/Store return APIs. See `docs/BACKEND_WORKER_STATUS.md` and `docs/API_ENDPOINTS.md`. Authenticated end-to-end testing in the installed Rider and Store apps remains outstanding because their editable client sources are not available in the connected workspace.
