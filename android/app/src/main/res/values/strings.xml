@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="app_name">GB Admin</string>
-    <string name="title_activity_main">GB Admin</string>
-    <string name="package_name">com.gossaigaonbazar.admin</string>
-    <string name="custom_url_scheme">com.gossaigaonbazar.admin</string>
-</resources>

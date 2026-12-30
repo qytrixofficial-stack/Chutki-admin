@@ -1,6 +1,0 @@
-pluginManagement {
-    repositories { google(); mavenCentral(); gradlePluginPortal() }
-}
-rootProject.name = 'GB Admin'
-include ':app'
-apply from: 'capacitor.settings.gradle'
