@@ -55,3 +55,16 @@ The routes below have been confirmed in the currently deployed `chutki-api` Work
 | Store | POST | `/api/store/returns/receive` | Record physical receipt and item inspection |
 
 The Rider and Store routes are backend APIs only at this stage. Their existing installed clients have not been rebuilt to call them.
+
+## Customer return tracking — 31 December 2026
+
+| Panel | Method | Route | Purpose |
+|---|---|---|---|
+| Customer | GET | `/api/customer/returns` | List only the authenticated customer's return cases, item inspections and event timeline |
+
+The endpoint is backed by `order_return_cases`, `order_return_case_items` and `order_return_events`. It uses the authenticated customer identity from the Bearer token; callers cannot provide another customer's ID. The Customer app's Orders tab now contains a Returns tracker that reads this endpoint and refreshes while the tab is open.
+
+The endpoint returns case `id`, `items[]` and `events[]` for the tracker. A return record must already exist; this endpoint does not let the customer create or approve a customer-unavailable return. That flow is initiated by the assigned Rider only after the server validates contact attempts, waiting period, current GPS and distance to the saved delivery pin.
+
+The Customer Android APK v1.1.684 was built by GitHub Actions and re-signed with the same permanent Chutki User signing certificate used by v1.1.683. Automated TypeScript and web build checks passed. Authenticated device-to-Worker testing is still pending.
+
